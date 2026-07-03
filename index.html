@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>🚦 Smart Traffic Management Dashboard</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Link external CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="glass rounded-2xl w-full">
+  <div class="flex items-center justify-between w-full">
+    <div class="flex items-center gap-3">
+      <div class="text-2xl font-extrabold neon">🚦 Smart Traffic Dashboard</div>
+    </div>
+    <div class="flex items-center gap-3">
+      <label class="pill text-sm">Mode:</label>
+      <select id="modeSelect" class="pill text-sm font-bold">
+        <option value="auto">Automatic</option>
+        <option value="manual">Manual</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <!-- Camera Tiles -->
+  <div class="glass cam hover-pop p-2" id="camTile0">
+    <video id="cam0" autoplay muted loop playsinline>
+      <source src="C:/Users/SUBA/Downloads/Traffic video 1.webm" type="video/mp4">
+    </video>
+    <div class="mt-1 flex justify-between items-center text-sm">
+      <div class="pill">CAM 1 • North</div>
+      <div class="flex items-center gap-2">Vehicles:<span id="count0" class="font-bold neon">0</span> Signal:<div id="signal0" class="signal-dot"></div></div>
+    </div>
+    <div class="mt-1 time-bar" id="bar0" style="width:0%"></div>
+  </div>
+
+  <div class="glass cam hover-pop p-2" id="camTile1">
+    <video id="cam1" autoplay muted loop playsinline>
+      <source src="C:/Users/SUBA/Downloads/TRAFFIC.mp4" type="video/mp4">
+    </video>
+    <div class="mt-1 flex justify-between items-center text-sm">
+      <div class="pill">CAM 2 • East</div>
+      <div class="flex items-center gap-2">Vehicles:<span id="count1" class="font-bold neon">0</span> Signal:<div id="signal1" class="signal-dot"></div></div>
+    </div>
+    <div class="mt-1 time-bar" id="bar1" style="width:0%"></div>
+  </div>
+
+  <div class="glass cam hover-pop p-2" id="camTile2">
+    <video id="cam2" autoplay muted loop playsinline>
+      <source src="C:/Users/SUBA/Downloads/traffic video2.webm" type="video/mp4">
+    </video>
+    <div class="mt-1 flex justify-between items-center text-sm">
+      <div class="pill">CAM 3 • South</div>
+      <div class="flex items-center gap-2">Vehicles:<span id="count2" class="font-bold neon">0</span> Signal:<div id="signal2" class="signal-dot"></div></div>
+    </div>
+    <div class="mt-1 time-bar" id="bar2" style="width:0%"></div>
+  </div>
+
+  <div class="glass cam hover-pop p-2" id="camTile3">
+    <video id="cam3" autoplay muted loop playsinline>
+      <source src="C:/Users/SUBA/Downloads/video traffic.webm" type="video/mp4">
+    </video>
+    <div class="mt-1 flex justify-between items-center text-sm">
+      <div class="pill">CAM 4 • West</div>
+      <div class="flex items-center gap-2">Vehicles:<span id="count3" class="font-bold neon">0</span> Signal:<div id="signal3" class="signal-dot"></div></div>
+    </div>
+    <div class="mt-1 time-bar" id="bar3" style="width:0%"></div>
+  </div>
+</section>
+
+<aside class="glass rounded-2xl p-3 flex flex-col gap-3">
+  <div class="text-sm font-bold text-emerald-300">AI: Running • Mode: Automatic</div>
+
+  <div class="mt-2 text-sm">Aggregate Distribution</div>
+  <canvas id="distChart"></canvas>
+
+  <div class="mt-2 text-sm font-bold">Manual Controls</div>
+  <div class="flex flex-wrap gap-2">
+    <button class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-sm" onclick="manualGreen(0,10)">Green CAM1</button>
+    <button class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-sm" onclick="manualGreen(1,10)">Green CAM2</button>
+    <button class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-sm" onclick="manualGreen(2,10)">Green CAM3</button>
+    <button class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-sm" onclick="manualGreen(3,10)">Green CAM4</button>
+  </div>
+
+  <div class="mt-2 text-sm font-bold">Emergency Controls</div>
+  <div class="flex gap-2">
+    <button id="simAmb" class="px-4 py-2 rounded bg-red-600 hover:bg-red-500 text-white text-sm">Simulate Ambulance</button>
+    <button id="clearAmb" class="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-sm">Clear Emergency</button>
+  </div>
+</aside>
+
+</main>
+
+<footer class="glass rounded-xl text-sm text-slate-400 flex items-center justify-between">
+  <div>© Smart Traffic Dashboard</div>
+  <div id="log"></div>
+</footer>
+
+<!-- Link external JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
